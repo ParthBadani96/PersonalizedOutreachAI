@@ -1,28 +1,47 @@
-# Design Guidelines: AI Cold Email Drafting Platform
+# Design Guidelines: ReachIQ - AI-Powered Outreach Platform
+
+## Brand Identity
+**App Name:** ReachIQ
+**Tagline:** "Intelligence meets personalization in every outreach"
 
 ## Design Approach
-**Selected Approach:** Design System - Material Design with Linear-inspired aesthetics
-**Justification:** Productivity tool requiring clear information hierarchy, multi-step workflows, and data-dense interfaces. Material Design provides robust form patterns and interaction models, while Linear's minimalism ensures focus and efficiency.
+**Selected Approach:** Modern SaaS with data visualization excellence
+**Justification:** This is a sophisticated outreach intelligence platform, not just an email tool. The design should convey power, precision, and professionalism while being visually striking and energetic.
 
 **Core Design Principles:**
-- Clarity over decoration: Every element serves the workflow
-- Progressive disclosure: Show relevant information at each step
-- Immediate feedback: Real-time validation and research status
-- Scannable layouts: Easy to review generated content quickly
+- **Intelligence-first:** Surface insights and data that demonstrate the platform's research depth
+- **Visual energy:** Use gradients, depth, and dynamic elements to feel cutting-edge
+- **Trust through polish:** Every detail matters - this represents the user professionally
+- **Efficiency at scale:** Support managing dozens of prospects and campaigns simultaneously
+
+## Color Strategy
+**Primary Palette:** 
+- Primary: Vibrant blue (#3B82F6) - Intelligence, trust, technology
+- Accent: Purple gradient (#8B5CF6 to #EC4899) - Creativity, premium feel
+- Success: Emerald (#10B981) - Positive outcomes, replies
+- Warning: Amber (#F59E0B) - Pending follow-ups
+- Destructive: Red (#EF4444) - Rejections, errors
+
+**Usage:**
+- Gradients for hero sections, CTAs, and success states
+- Depth through layered cards and subtle shadows
+- High contrast for data visualization and metrics
 
 ## Typography
 
 **Font Family:** Inter (via Google Fonts CDN)
-- **Headings:** 600 weight, tight tracking
-- **Body:** 400 weight for reading, 500 for emphasis
-- **Code/Data:** 400 weight, monospace fallback for emails/technical data
+- **Display/Headings:** 700 weight, tight tracking (-0.02em)
+- **Body:** 400 weight for reading, 600 for emphasis
+- **Metrics/Data:** 600 weight, tabular numbers
+- **Code/Email:** Monospace for technical content
 
 **Size Scale:**
+- Hero titles: text-4xl (36px)
 - Page titles: text-3xl (30px)
 - Section headers: text-xl (20px)
-- Form labels: text-sm (14px) with font-medium
 - Body text: text-base (16px)
-- Helper text: text-xs (12px)
+- Small text: text-sm (14px)
+- Captions: text-xs (12px)
 
 ## Layout System
 
