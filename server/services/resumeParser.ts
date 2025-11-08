@@ -1,4 +1,6 @@
-import * as pdfParse from 'pdf-parse';
+import { createRequire } from 'module';
+const require = createRequire(import.meta.url);
+const pdfParseModule = require('pdf-parse');
 
 export interface ExtractedResumeData {
   rawText: string;
@@ -9,7 +11,24 @@ export interface ExtractedResumeData {
 }
 
 export async function parseResume(buffer: Buffer): Promise<ExtractedResumeData> {
-  const data = await (pdfParse as any).default(buffer);
+  // The pdf-parse library exports PDFParse as a class
+  // We need to instantiate it and call parse, or look for a static parse method
+  const PDFParse = pdfParseModule.PDFParse;
+  
+  if (!PDFParse) {
+    throw new Error('pdf-parse library not loaded correctly');
+  }
+  
+  // Try instantiating and parsing
+  let data;
+  try {
+    const parser = new PDFParse(buffer);
+    data = await parser.parse();
+  } catch (error) {
+    // If that doesn't work, try as a static method
+    data = await PDFParse.parse(buffer);
+  }
+  
   const text = data.text;
 
   // Simple extraction - in production this would use more sophisticated NLP
