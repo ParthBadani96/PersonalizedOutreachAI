@@ -1,146 +1,120 @@
-# Design Guidelines: ReachIQ - AI-Powered Outreach Platform
+# Design Guidelines: OutreachIQ - AI-Powered Cold Email Outreach Platform
 
 ## Brand Identity
-**App Name:** ReachIQ
-**Tagline:** "Intelligence meets personalization in every outreach"
+**App Name:** OutreachIQ  
+**Tagline:** "Intelligence meets personalization in every outreach"  
+**Design Philosophy:** Sophisticated SaaS dashboard that radiates power and precision through bold visuals, rich data displays, and confident design choices.
 
 ## Design Approach
-**Selected Approach:** Modern SaaS with data visualization excellence
-**Justification:** This is a sophisticated outreach intelligence platform, not just an email tool. The design should convey power, precision, and professionalism while being visually striking and energetic.
+**Selected System:** Material Design principles with custom premium enhancements  
+**Justification:** Information-dense dashboard requires structured component patterns and strong visual hierarchy. Material's elevation system and data display patterns suit campaign management, while custom gradients and bold typography inject energy and premium feel.
 
-**Core Design Principles:**
-- **Intelligence-first:** Surface insights and data that demonstrate the platform's research depth
-- **Visual energy:** Use gradients, depth, and dynamic elements to feel cutting-edge
-- **Trust through polish:** Every detail matters - this represents the user professionally
-- **Efficiency at scale:** Support managing dozens of prospects and campaigns simultaneously
-
-## Color Strategy
-**Primary Palette:** 
-- Primary: Vibrant blue (#3B82F6) - Intelligence, trust, technology
-- Accent: Purple gradient (#8B5CF6 to #EC4899) - Creativity, premium feel
-- Success: Emerald (#10B981) - Positive outcomes, replies
-- Warning: Amber (#F59E0B) - Pending follow-ups
-- Destructive: Red (#EF4444) - Rejections, errors
-
-**Usage:**
-- Gradients for hero sections, CTAs, and success states
-- Depth through layered cards and subtle shadows
-- High contrast for data visualization and metrics
+**Core Principles:**
+- **Intelligence-first:** Surface insights prominently - make the AI's work visible and impressive
+- **Dashboard-centric:** Everything accessible from comprehensive central command center
+- **Visual confidence:** Bold gradients, strong typography, vibrant accent usage
+- **Information density:** Maximize data visibility without overwhelming users
 
 ## Typography
-
-**Font Family:** Inter (via Google Fonts CDN)
-- **Display/Headings:** 700 weight, tight tracking (-0.02em)
-- **Body:** 400 weight for reading, 600 for emphasis
-- **Metrics/Data:** 600 weight, tabular numbers
-- **Code/Email:** Monospace for technical content
-
-**Size Scale:**
-- Hero titles: text-4xl (36px)
-- Page titles: text-3xl (30px)
-- Section headers: text-xl (20px)
-- Body text: text-base (16px)
-- Small text: text-sm (14px)
-- Captions: text-xs (12px)
+**Primary Font:** Inter (Google Fonts CDN)
+- **Headings:** 700 weight, -0.02em tracking for display, text-3xl to text-4xl
+- **Subheadings:** 600 weight, text-xl
+- **Body:** 400 weight, text-base (16px)
+- **Data/Metrics:** 600 weight tabular numbers, text-lg
+- **Labels:** 500 weight, text-sm
 
 ## Layout System
-
-**Spacing Primitives:** Tailwind units of 2, 4, 6, 8, 12, 16, 24
-- Tight spacing (p-2, gap-2): Within input groups, icon spacing
-- Standard spacing (p-4, gap-4, m-6): Between form fields, card padding
-- Section spacing (p-8, py-12): Between major workflow sections
-- Page margins (px-16, py-24): Outer container spacing
-
-**Grid Structure:**
-- Max container width: max-w-6xl (1152px) centered
-- Form layouts: Single column on mobile, strategic 2-column on desktop for input/preview split
-- Dashboard/research results: Grid system (grid-cols-1 md:grid-cols-2 lg:grid-cols-3) for prospect cards
+**Spacing Primitives:** Tailwind units: 2, 4, 6, 8, 12, 16, 20, 24
+- Dense spacing (gap-2, p-4): Dashboard cards, stat grids
+- Standard (p-6, gap-6): Form sections, modal content
+- Section breaks (py-12, px-16): Major dashboard regions
+- Container max-width: max-w-7xl for dashboard, max-w-6xl for workflows
 
 ## Component Library
 
-### Core Navigation
-**Top Navigation Bar:**
-- Fixed header with app logo/name (left), user profile/settings (right)
-- Progress indicator for multi-step workflow below header
-- Clean separation with subtle bottom border
+### Dashboard Layout
+**Main Dashboard Structure:**
+- **Top Nav Bar:** Logo left, global search center, notifications + profile right, fixed with subtle shadow
+- **Sidebar (240px):** Primary navigation - Campaigns, Prospects, Email Templates, Analytics, Settings
+- **Main Content Area:** 3-column metric summary cards (Sent/Opened/Replied), followed by tabbed sections
+- **Campaign Cards Grid:** grid-cols-1 md:grid-cols-2 lg:grid-cols-3, each card showing: campaign name, prospect count, open rate gauge, next action button
+- **Activity Feed Sidebar:** Recent opens, replies, and scheduled sends with timestamps
+
+### Data Visualization Components
+**Metric Cards:**
+- Large numbers (text-3xl, 700 weight) with trend indicators (↑↓ arrows in success/destructive treatment)
+- Subtle gradient backgrounds on high-performing metrics
+- Compact layout: icon left, metric center, delta right
+
+**Progress/Status Indicators:**
+- Circular progress rings for email open rates (0-100%)
+- Linear bars for campaign completion status
+- Color-coded: success (green), warning (amber), neutral (blue), destructive (red)
+
+**Prospect List Table:**
+- Sortable columns: Name, Company, Title, Status, Last Contact, Next Action
+- Row expansion shows mini research summary and email preview
+- Inline actions: Edit, Send, Archive icons
+- Alternating row backgrounds for scannability
+
+### Email Workflow Components
+**Email Editor:**
+- Split view desktop: Editor (60%) | Live Preview (40%)
+- Floating toolbar: AI suggestions button, personalization tag dropdown, formatting
+- Subject line input with character counter and open rate prediction
+- Attachment manager for decks/resumes with thumbnail previews
+
+**Research Panel:**
+- Expandable accordion sections: LinkedIn Activity, Recent News, Portfolio/Projects, Social Insights
+- Each insight tagged with source icon and timestamp
+- "Use in Email" quick-action buttons to inject personalization
 
 ### Forms & Inputs
-**Input Fields (Material Design pattern):**
-- Floating labels that scale up on focus
-- Clear focus states with border emphasis
-- Inline validation with helper text
-- File upload with drag-drop zone and preview thumbnails
+**Input Fields:**
+- Material-style floating labels that animate on focus
+- Inline validation with icon indicators (✓ success, ⚠ warning)
+- Multi-select dropdowns for prospect tags with chip display
+- Rich text editor for email templates with variable insertion
 
-**Key Form Sections:**
-1. Resume Upload Zone: Large dropzone with visual feedback
-2. Job Details Form: Structured fields for role, company, requirements
-3. Prospect Selection: Auto-suggested cards with research snippets
+### Navigation & Actions
+**Primary Actions:**
+- Large gradient buttons (blue→purple) for "Generate Email", "Launch Campaign"
+- Secondary outlined buttons for "Save Draft", "Schedule"
+- Icon-only actions in tight spaces (tables, cards)
 
-### Data Display
+**Multi-Step Workflow Stepper:**
+1. Upload Resume → 2. Job Details → 3. Find Prospects → 4. Research → 5. Generate → 6. Review → 7. Send
+Connected circles with progress line, completed steps with checkmarks
 
-**Prospect Research Cards:**
-- Compact cards showing: name, title, company, relevance score
-- Expandable sections for LinkedIn activity, projects, social insights
-- Visual hierarchy: Name bold, title/company secondary, data tertiary
+## Images & Visual Assets
+**No Traditional Hero:** This is a dashboard-first application, not a marketing landing page  
+**Profile/Company Images:**
+- Circular prospect avatars (48px) in cards and lists from LinkedIn
+- Square company logos (32px) next to company names
+- Placeholder avatars with initials for missing images
 
-**Email Preview Panel:**
-- Side-by-side layout: editor (left) / preview (right) on desktop
-- Live preview that updates as AI generates content
-- Subject line prominently displayed with character count
-- Collapsible sections for email body, 30-60-90 deck attachment
+**Empty States:**
+- Illustration for "No campaigns yet" with prominent "Create Campaign" CTA
+- "No prospects found" with suggestions to adjust filters
+- Use modern line-art illustrations, not photographs
 
-**Research Data Display:**
-- Tabbed interface for different data sources (LinkedIn, News, Social, Projects)
-- Bullet-point summaries with source links
-- Highlight key personalization opportunities in subtle accent treatment
+**Icon Library:** Heroicons via CDN for consistent UI icons throughout
 
-### Action Components
+## Accessibility
+- High contrast ratios for all text (WCAG AA minimum)
+- Keyboard navigation for all dashboard interactions
+- Focus indicators (ring-2 ring-blue-500) on interactive elements
+- Screen reader labels for data visualizations and metric cards
+- Form error messages with aria-live regions
 
-**Primary CTA Buttons:**
-- Large, prominent buttons for main actions: "Generate Email", "Send via Gmail"
-- Secondary buttons for: "Edit", "Regenerate", "Save Draft"
-- Disabled states with loading spinners during AI processing
+## Special Considerations
+**Information Density:**
+- Dashboard uses compact spacing (gap-4, p-4) to fit maximum data
+- Expandable sections prevent overwhelming single view
+- Filters collapse to icons on smaller viewports
+- Tables paginate at 25 rows with jump-to-page controls
 
-**Status Indicators:**
-- Real-time research progress: animated progress bar with status text
-- Email generation status: "Researching prospect...", "Crafting email...", "Ready to send"
-- Success/error notifications as dismissible toasts
-
-### Multi-Step Workflow
-
-**Stepper Component:**
-1. Upload Resume → 2. Enter Job Details → 3. Find Decision Maker → 4. Research Prospect → 5. Generate Email → 6. Review & Send
-
-Visual treatment: Numbered circles connected by lines, completed steps checked, current step highlighted
-
-## Images
-
-**Hero Section:** No traditional hero needed - this is a workflow tool, not marketing page
-**Avatar/Profile Images:** Circular avatars for prospect cards from LinkedIn/social profiles
-**Company Logos:** Small square logos next to company names in prospect cards and email headers
-**Visual Placeholders:** Empty state illustrations for "No resume uploaded" and "No prospects found"
-
-## Layout-Specific Guidelines
-
-**Dashboard/Home Screen:**
-- Recent drafts list (left 2/3) + quick actions sidebar (right 1/3) on desktop
-- Stack vertically on mobile
-- Empty state with clear CTA to start new email
-
-**Email Editor Screen:**
-- Two-column layout on desktop (min-width: 1024px): Editor panel | Live preview panel
-- Single column on tablet/mobile with tabbed toggle between edit/preview
-- Sticky action bar at bottom with "Save" and "Send" buttons
-
-**Research Results Screen:**
-- Grid of prospect cards (3 columns desktop, 2 tablet, 1 mobile)
-- Filters/search bar at top
-- Expandable detail modal for deep-dive into prospect research data
-
-## Accessibility & Interactions
-
-- Keyboard navigation for all workflow steps
-- Focus trap in modals
-- Clear focus indicators (ring-2 with primary treatment)
-- Screen reader labels for all icons and image content
-- Form validation with accessible error messages
+**Real-time Updates:**
+- Toast notifications for campaign status changes (top-right stack)
+- Live updating metrics when emails are opened/replied
+- Subtle pulse animation on new activity items

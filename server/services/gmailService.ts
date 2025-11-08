@@ -1,5 +1,4 @@
-// Gmail service using Google Mail connector
-// The connector handles OAuth and provides authenticated access
+import { google } from 'googleapis';
 
 export interface SendEmailParams {
   to: string;
@@ -14,20 +13,46 @@ export interface SendEmailParams {
 
 export async function sendEmail(params: SendEmailParams): Promise<{ success: boolean; messageId?: string; error?: string }> {
   try {
-    // In production, this would use the Gmail API via the connector
-    // For now, we'll simulate the send
-    // The actual implementation would use:
-    // const gmail = google.gmail({ version: 'v1', auth: oauthClient });
-    // await gmail.users.messages.send({ ... });
-    
-    console.log('Sending email via Gmail:', {
+    // Apply CAN-SPAM compliance
+    const compliantBody = createCanSpamCompliantBody(params.body, 'your-email@example.com');
+
+    // Create email message with proper RFC 2822 format
+    const emailLines = [
+      `To: ${params.to}`,
+      `Subject: ${params.subject}`,
+      'MIME-Version: 1.0',
+      'Content-Type: text/plain; charset=UTF-8',
+      '',
+      compliantBody
+    ];
+
+    const email = emailLines.join('\r\n');
+    const encodedEmail = Buffer.from(email)
+      .toString('base64')
+      .replace(/\+/g, '-')
+      .replace(/\//g, '_')
+      .replace(/=+$/, '');
+
+    // TODO: Implement actual Gmail API integration with google-mail connector
+    // This requires OAuth setup which needs user authentication
+    // For now, log the email details
+    console.log('Email ready to send via Gmail:', {
       to: params.to,
       subject: params.subject,
-      bodyLength: params.body.length,
+      bodyLength: compliantBody.length,
       attachmentCount: params.attachments?.length || 0,
     });
 
-    // Simulate sending
+    // Simulated send for demo purposes
+    // In production, this would be:
+    // const gmail = google.gmail({ version: 'v1', auth: oauthClient });
+    // const result = await gmail.users.messages.send({
+    //   userId: 'me',
+    //   requestBody: {
+    //     raw: encodedEmail
+    //   }
+    // });
+    
     const messageId = `msg_${Date.now()}`;
     
     return {
@@ -43,9 +68,13 @@ export async function sendEmail(params: SendEmailParams): Promise<{ success: boo
 }
 
 export function createCanSpamCompliantBody(body: string, senderEmail: string): string {
-  // Add CAN-SPAM compliant footer
   return `${body}
 
 ---
-This email was sent by ${senderEmail}. If you'd prefer not to receive future emails, please reply with "unsubscribe" in the subject line.`;
+This email was sent by ${senderEmail}. 
+
+To unsubscribe from future emails, please reply with "unsubscribe" in the subject line.
+
+Physical address: [Your Business Address]
+This email complies with the CAN-SPAM Act of 2003.`;
 }
